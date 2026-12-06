@@ -103,3 +103,5 @@ unrelated AWS resources and the shared linuspass key pair.
 ## Secrets
 Do not commit .env files, private keys, passwords or access tokens.
 Secrets are stored separately in AWS Systems Manager Parameter Store.
+
+Set DJANGO_ALLOWED_HOSTS in the Gunicorn service environment to a comma-separated list of the domain and trusted load balancer hostnames or addresses used for health checks. Include localhost and 127.0.0.1 for the local bootstrap check. Without configuration only the loopback names are accepted.

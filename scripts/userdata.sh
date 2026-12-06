@@ -39,6 +39,9 @@ install -m 600 /dev/null "$capstone_project_dir/src/.env"
 printf 'SECRET_KEY=%s\n' "$capstone_secret_key" \
     > "$capstone_project_dir/src/.env"
 unset capstone_secret_key
+# ALB health checks use the instance private IPv4 address as the Host header.
+private_ip=$(hostname -I | awk '{print $1}')
+printf 'DJANGO_ALLOWED_HOSTS=%s\n' "localhost,127.0.0.1,$private_ip${DJANGO_ALLOWED_HOSTS:+,$DJANGO_ALLOWED_HOSTS}" >> "$capstone_project_dir/src/.env"
 
 chown -R ubuntu:ubuntu "$capstone_project_dir"
 cd "$capstone_project_dir/src"
